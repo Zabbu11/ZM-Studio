@@ -5,95 +5,183 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZM Studio Bookings</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
-      font-family: Arial, sans-serif;
-      background: #f3f4f6;
-      color: #111827;
-      padding: 40px 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1c1914 100%);
+      color: #f5e6c8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
     }
     .box {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 440px;
+      background: #171512;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+    .logo-container {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .logo-svg {
+      width: 72px;
+      height: 72px;
     }
     h2 {
       text-align: center;
-      margin-bottom: 18px;
-      font-size: 20px;
-      font-weight: bold;
+      color: #d4af37;
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
     }
-    input, button {
+    input, select {
       width: 100%;
-      padding: 10px 12px;
-      margin: 7px 0;
-      border: 1px solid #d1d5db;
-      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: #24211b;
+      border: 1px solid #8a6d1c;
+      border-radius: 8px;
+      color: #ffffff;
       font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #ffd700;
+    }
+    input::placeholder {
+      color: #a89b82;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8) sepia(1) saturate(5) hue-rotate(10deg);
+      cursor: pointer;
     }
     button {
-      background: #1a73e8;
-      color: #ffffff;
-      border: none;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(90deg, #b8860b, #ffd700, #d4af37);
+      color: #111111;
       font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
       cursor: pointer;
-      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
     button:hover {
-      background: #1558b0;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
     #statusMsg {
-      margin-top: 10px;
       text-align: center;
+      margin-top: 14px;
       font-size: 14px;
-      font-weight: bold;
+      color: #ffd700;
     }
   </style>
 </head>
 <body>
+
   <div class="box">
-    <h2>ZM Studio Bookings</h2>
+    <!-- Golden Crown & Camera Logo -->
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Crown -->
+        <path d="M28 32 L35 16 L50 26 L65 16 L72 32 Z" fill="#FFD700" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="35" cy="13" r="2.5" fill="#FFD700"/>
+        <circle cx="50" cy="12" r="3" fill="#FFD700"/>
+        <circle cx="65" cy="13" r="2.5" fill="#FFD700"/>
+        <!-- Camera Body -->
+        <rect x="18" y="38" width="64" height="44" rx="8" fill="#1C1914" stroke="#FFD700" stroke-width="3.5"/>
+        <path d="M36 38 L41 32 H59 L64 38" stroke="#FFD700" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Lens -->
+        <circle cx="50" cy="60" r="14" fill="#111" stroke="#FFD700" stroke-width="3.5"/>
+        <circle cx="50" cy="60" r="7" fill="#D4AF37" fill-opacity="0.3" stroke="#FFD700" stroke-width="1.5"/>
+        <!-- Flash -->
+        <circle cx="71" cy="47" r="3" fill="#FFD700"/>
+      </svg>
+    </div>
+
+    <h2>ZM Studio</h2>
+
     <form id="bookingForm">
-      <input type="text" name="clientName" placeholder="Client Name" required />
-      <input type="text" name="phone" placeholder="Phone Number" required />
-      <input type="email" name="email" placeholder="Email" />
-      <input type="date" name="weddingDate" required />
-      <input type="text" name="city" placeholder="City" required />
-      <input type="text" name="package" placeholder="Package" required />
-      <input type="number" name="estimate" placeholder="Estimated Price" />
-      <button type="submit">Submit Booking</button>
+      <input type="text" id="clientName" placeholder="Client Name" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <input type="date" id="weddingDate" required />
+      <input type="text" id="city" placeholder="City" required />
+      
+      <select id="package" required>
+        <option value="" disabled selected>Select Package</option>
+        <option value="Silver Essential">Silver Essential — 40,000</option>
+        <option value="Complete Wedding">Complete Wedding — 85,000</option>
+        <option value="Luxury Multi-Day">Luxury Multi-Day — 1,45,000</option>
+      </select>
+
+      <input type="text" id="estimate" placeholder="Notes / Estimated Price" />
+      <button type="submit" id="submitBtn">Submit Booking</button>
     </form>
+
     <p id="statusMsg"></p>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjqxXktJ4H8YQYPjm4QasKzi1HFSrU0vsa6bvncyoLamTW1nUY-3o_t8eidSo8PBQrkQ/exec";
-
-    const form = document.getElementById("bookingForm");
-    const statusMsg = document.getElementById("statusMsg");
-
-    form.addEventListener("submit", async (e) => {
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      statusMsg.textContent = "Submitting...";
+      
+      const btn = document.getElementById('submitBtn');
+      const statusMsg = document.getElementById('statusMsg');
+      
+      // यहाँ अपना पुराना Google Apps Script Web App URL पेस्ट करें:
+      const url = 'YOUR_WEB_APP_URL_HERE';
 
-      const formData = Object.fromEntries(new FormData(form).entries());
+      btn.disabled = true;
+      statusMsg.textContent = 'Submitting...';
 
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData)
-        });
-        statusMsg.textContent = "Booking submitted!";
-        form.reset();
-      } catch (err) {
-        statusMsg.textContent = "Error submitting booking.";
-      }
+      const data = {
+        name: document.getElementById('clientName').value,
+        phone: document.getElementById('phone').value,
+        eventDate: document.getElementById('weddingDate').value,
+        city: document.getElementById('city').value,
+        package: document.getElementById('package').value,
+        notes: document.getElementById('estimate').value
+      };
+
+      fetch(url, {
+        method: 'POST',
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        statusMsg.textContent = 'Booking Submitted Successfully!';
+        alert('Lead added!');
+        document.getElementById('bookingForm').reset();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        statusMsg.textContent = 'Error submitting booking.';
+      })
+      .finally(() => {
+        btn.disabled = false;
+      });
     });
-  <script src="script.js"></script>
+  </script>
+
 </body>
 </html>
