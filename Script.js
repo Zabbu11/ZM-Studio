@@ -18,14 +18,14 @@
 <button type="submit">Submit</button>
 </form>
 <script>
-document.getElementById('leadForm').addEventListener('submit', function(e) {
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const url = 'https://script.google.com/macros/s/AKfycbwVncidAomgjCCRJt0uEcA9XhwYgEyqbGtthwWE75sUeuwiZnnsf5KBCHnua_Xs3kPnMQ/exec';
-  
+
   const data = {
-    name: document.getElementById('name').value,
+    name: document.getElementById('clientName').value,
     phone: document.getElementById('phone').value,
-    eventDate: document.getElementById('eventDate').value,
+    eventDate: document.getElementById('weddingDate').value,
     city: document.getElementById('city').value,
     package: document.getElementById('package').value,
     notes: document.getElementById('notes').value
@@ -38,6 +38,3 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
   .then(() => alert('Lead added!'))
   .catch(error => console.error('Error:', error));
 });
-</script>
-</body>
-</html>
