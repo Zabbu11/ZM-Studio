@@ -28,7 +28,7 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     eventDate: document.getElementById('weddingDate').value,
     city: document.getElementById('city').value,
     package: document.getElementById('package').value,
-    notes: document.getElementById('notes').value
+    document.getElementById('estimate').value
   };
 
   fetch(url, {
