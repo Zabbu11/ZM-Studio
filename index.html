@@ -13,7 +13,6 @@
       --card: #13151b;
       --card-inner: #0f1116;
       --border: rgba(212, 175, 55, 0.25);
-      --border-strong: rgba(212, 175, 55, 0.55);
       --gold: #e5b94c;
       --gold-dark: #c9972c;
       --text: #f3f4f6;
@@ -116,7 +115,6 @@
       to { width: 180px; }
     }
 
-    /* Typography & Cards */
     .serif-title {
       font-family: 'Cinzel', serif;
       color: var(--gold);
@@ -148,7 +146,6 @@
       padding: 14px;
     }
 
-    /* Header */
     .studio-header {
       text-align: center;
       padding: 10px 0 4px;
@@ -186,7 +183,6 @@
 
     .dot.live { background: var(--green); }
 
-    /* Form Elements */
     label.field-label {
       display: block;
       font-size: 11px;
@@ -200,7 +196,6 @@
     input[type="text"],
     input[type="tel"],
     input[type="date"],
-    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -237,26 +232,30 @@
     /* Package Selector */
     .pkg-pills {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .pkg-pill {
-      flex: 1 1 140px;
+      width: 100%;
       background: #0b0c10;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 14px;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .pkg-pill.active {
       border-color: var(--gold);
-      background: rgba(229, 185, 76, 0.1);
+      background: rgba(229, 185, 76, 0.12);
     }
 
     .pkg-pill .pkg-name {
@@ -266,8 +265,9 @@
     }
 
     .pkg-pill .pkg-price {
-      font-size: 13px;
-      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     /* Function Cards */
@@ -390,9 +390,9 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       font-size: 13px;
-      color: #d1d5db;
+      color: #e5e7eb;
     }
 
     .bullets li::before {
@@ -401,7 +401,35 @@
       font-weight: bold;
     }
 
-    /* Action Buttons */
+    /* Agreement Box */
+    .agree-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(229, 185, 76, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .agree-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .agree-box span {
+      font-size: 12.5px;
+      color: #f3f4f6;
+      line-height: 1.45;
+    }
+
+    /* Submit Button */
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
@@ -420,36 +448,11 @@
       cursor: not-allowed;
     }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-outline {
-      background: #14171f;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-outline.whatsapp {
-      background: rgba(229, 185, 76, 0.14);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
     .status-msg {
       margin-top: 10px;
       font-size: 13px;
       text-align: center;
-      padding: 8px;
+      padding: 10px;
       border-radius: 8px;
       display: none;
     }
@@ -574,41 +577,6 @@
       font-size: 13px;
       color: var(--muted);
     }
-
-    /* Change Log */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-      max-height: 160px;
-      overflow-y: auto;
-    }
-
-    .log-item {
-      font-size: 12px;
-      background: var(--card-inner);
-      border: 1px solid rgba(212, 175, 55, 0.15);
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: var(--muted);
-    }
-
-    .log-item span {
-      display: block;
-      color: var(--gold);
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-
-    @media print {
-      #introOverlay, .btn-primary, .btn-row, .filter-pills, #portfolioSection, #logSection {
-        display: none !important;
-      }
-      body { background: #fff; color: #000; }
-      .card, .sub-card { border: 1px solid #ccc; background: #fff; box-shadow: none; }
-      .serif-title, .fn-title, .quote-total .amount, .quote-total .label { color: #000; }
-    }
   </style>
 </head>
 <body>
@@ -633,7 +601,7 @@
       </div>
     </header>
 
-    <!-- Client Details -->
+    <!-- Step 1: Client Details -->
     <section class="card">
       <div class="eyebrow">Step 1</div>
       <h2 class="serif-title" style="font-size: 17px; margin-bottom: 12px;">Client Details</h2>
@@ -643,7 +611,7 @@
           <input type="text" id="clientName" placeholder="e.g. Rahul Sharma" oninput="updateSummary()" />
         </div>
         <div>
-          <label class="field-label" for="clientPhone">WhatsApp / Phone *</label>
+          <label class="field-label" for="clientPhone">Phone / WhatsApp *</label>
           <input type="tel" id="clientPhone" placeholder="e.g. 9876543210" oninput="updateSummary()" />
         </div>
       </div>
@@ -653,14 +621,15 @@
       </div>
     </section>
 
-    <!-- Package Selection -->
+    <!-- Step 2: Select Package (All packages from Google Sheet) -->
     <section class="card">
       <div class="eyebrow">Step 2</div>
       <h2 class="serif-title" style="font-size: 17px;">Select Package</h2>
+      <p style="font-size: 12px; color: var(--muted); margin-top: 2px;">Tap any package to compare and select</p>
       <div class="pkg-pills" id="packageList"></div>
     </section>
 
-    <!-- Functions & Dates -->
+    <!-- Step 3: Functions & Shifts -->
     <section class="card" style="display: flex; flex-direction: column; gap: 12px;">
       <div>
         <div class="eyebrow">Step 3</div>
@@ -675,11 +644,11 @@
         <div class="grid-2">
           <div>
             <label class="field-label" for="haldiDate">Function Date</label>
-            <input type="date" id="haldiDate" onchange="logChange('Updated Haldi date'); updateSummary()" />
+            <input type="date" id="haldiDate" onchange="updateSummary()" />
           </div>
           <div>
             <label class="field-label" for="haldiShift">Shift</label>
-            <select id="haldiShift" onchange="logChange('Changed Haldi shift'); updateSummary()">
+            <select id="haldiShift" onchange="updateSummary()">
               <option value="Day Shift" selected>Day Shift (Suggested)</option>
               <option value="Evening Shift">Evening Shift</option>
               <option value="Night Shift">Night Shift</option>
@@ -690,17 +659,17 @@
 
       <div class="sub-card fn-card">
         <div class="fn-header">
-          <span class="fn-title">Barat</span>
+          <span class="fn-title">Wedding</span>
           <span class="fn-sub">1 Trad. Video + 1 Trad. Photo</span>
         </div>
         <div class="grid-2">
           <div>
-            <label class="field-label" for="baratDate">Function Date</label>
-            <input type="date" id="baratDate" onchange="logChange('Updated Barat date'); updateSummary()" />
+            <label class="field-label" for="weddingDate">Function Date</label>
+            <input type="date" id="weddingDate" onchange="updateSummary()" />
           </div>
           <div>
-            <label class="field-label" for="baratShift">Shift</label>
-            <select id="baratShift" onchange="logChange('Changed Barat shift'); updateSummary()">
+            <label class="field-label" for="weddingShift">Shift</label>
+            <select id="weddingShift" onchange="updateSummary()">
               <option value="Day Shift">Day Shift</option>
               <option value="Evening Shift" selected>Evening Shift (Suggested)</option>
               <option value="Night Shift">Night Shift</option>
@@ -717,11 +686,11 @@
         <div class="grid-2">
           <div>
             <label class="field-label" for="receptionDate">Function Date</label>
-            <input type="date" id="receptionDate" onchange="logChange('Updated Reception date'); updateSummary()" />
+            <input type="date" id="receptionDate" onchange="updateSummary()" />
           </div>
           <div>
             <label class="field-label" for="receptionShift">Shift</label>
-            <select id="receptionShift" onchange="logChange('Changed Reception shift'); updateSummary()">
+            <select id="receptionShift" onchange="updateSummary()">
               <option value="Day Shift">Day Shift</option>
               <option value="Evening Shift">Evening Shift</option>
               <option value="Night Shift" selected>Night Shift (Suggested)</option>
@@ -731,7 +700,7 @@
       </div>
     </section>
 
-    <!-- Add-Ons -->
+    <!-- Step 4: Add-Ons -->
     <section class="card" style="display: flex; flex-direction: column; gap: 10px;">
       <div>
         <div class="eyebrow">Step 4</div>
@@ -755,10 +724,10 @@
       <textarea id="clientNotes" rows="2" placeholder="Timing note, drone function preference, or album request" oninput="updateSummary()"></textarea>
     </section>
 
-    <!-- Quotation Overview & Submit -->
+    <!-- Quotation Overview & Booking Agreement -->
     <section class="card">
       <div class="eyebrow">Final Summary Sheet</div>
-      <h2 class="serif-title" style="font-size: 18px; margin-bottom: 12px;">Quotation Overview & Actions</h2>
+      <h2 class="serif-title" style="font-size: 18px; margin-bottom: 12px;">Quotation & Booking Terms</h2>
 
       <div class="sub-card" style="margin-bottom: 12px;">
         <div class="quote-row">
@@ -798,8 +767,8 @@
           <span id="sumHaldi" style="color: var(--muted);">Date TBD • Day Shift</span>
         </div>
         <div class="quote-row">
-          <strong style="color: var(--gold);">Barat</strong>
-          <span id="sumBarat" style="color: var(--muted);">Date TBD • Evening Shift</span>
+          <strong style="color: var(--gold);">Wedding</strong>
+          <span id="sumWedding" style="color: var(--muted);">Date TBD • Evening Shift</span>
         </div>
         <div class="quote-row">
           <strong style="color: var(--gold);">Reception</strong>
@@ -807,22 +776,24 @@
         </div>
       </div>
 
-      <div class="sub-card" style="margin-bottom: 14px;">
+      <!-- Studio Agreement Terms -->
+      <div class="sub-card" style="margin-bottom: 12px;">
+        <div class="eyebrow" style="margin-bottom: 8px;">ZM Studio Booking Agreement</div>
         <ul class="bullets">
-          <li>Advance booking confirms dates; balance payable on event & handover.</li>
-          <li>Extra album sheets or outstation travel/stay (if applicable) charged separately.</li>
+          <li><strong>Advance Non-Refundable:</strong> Once advance booking amount is paid to lock dates, it is strictly non-refundable under any circumstances.</li>
+          <li><strong>Drone Flight Policy:</strong> Drone operation is subject to weather conditions (wind, rain, fog) and local area / venue / safety permissions.</li>
+          <li>Balance payment is due on event completion & handover; extra album sheets or outstation travel/stay (if applicable) are charged separately.</li>
         </ul>
       </div>
 
-      <button class="btn-primary" id="submitBtn" onclick="submitBooking()">
-        Submit Booking & Save Quotation
-      </button>
+      <label class="agree-box" for="agreeTerms">
+        <input type="checkbox" id="agreeTerms" />
+        <span>I agree to the ZM Studio booking terms: advance amount once paid is non-refundable, and drone flight depends on weather and permission.</span>
+      </label>
 
-      <div class="btn-row">
-        <button class="btn-outline" onclick="copySummary()">Copy Summary</button>
-        <button class="btn-outline whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
-        <button class="btn-outline" onclick="window.print()">Save PDF</button>
-      </div>
+      <button class="btn-primary" id="submitBtn" onclick="submitBooking()">
+        Submit Booking
+      </button>
 
       <div class="status-msg" id="statusMsg"></div>
     </section>
@@ -845,29 +816,29 @@
 
       <div class="portfolio-grid" id="portfolioGrid"></div>
     </section>
-
-    <!-- Live Change History -->
-    <section class="card" id="logSection">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <h3 class="serif-title" style="font-size: 15px;">Live Change History</h3>
-          <p style="font-size: 12px; color: var(--muted);">Recent edits in this session</p>
-        </div>
-        <button class="btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="clearLogs()">Clear Log</button>
-      </div>
-      <div class="log-list" id="logList"></div>
-    </section>
   </div>
 
   <script>
-    // Your Deployed Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxNpdRbUBlZ_w7RURcFma3rH_oiWA4MqhhTtMVscOo2Htm2xRpxs4a3nHcGIyhvA_CEw/exec";
 
-    // Fallback defaults (automatically overwritten by your Google Sheet on load)
     let packages = [
       {
-        id: "with-drone-3d",
-        name: "With Drone (3 Days)",
+        id: "pkg-1",
+        name: "Package 1 — Basic Coverage",
+        originalPrice: 20000,
+        discount: 0,
+        deliverables: "1 Trad. Video + 1 Trad. Photo per event • 30 Sheets (12×36) Album • 1 Pen Drive"
+      },
+      {
+        id: "pkg-2",
+        name: "Package 2 — Standard Coverage",
+        originalPrice: 27000,
+        discount: 2000,
+        deliverables: "1 Trad. Video + 1 Trad. Photo per event • 30 Sheets (12×36) Album • 1 Pen Drive"
+      },
+      {
+        id: "pkg-3",
+        name: "Package 3 — With Drone (3 Days)",
         originalPrice: 33000,
         discount: 3000,
         deliverables: "1 Trad. Video + 1 Trad. Photo per event • 30 Sheets (12×36) Album • 1 Pen Drive • 1-Day Drone"
@@ -886,9 +857,9 @@
       {
         category: "Wedding",
         badge: "PHOTO",
-        bannerTitle: "Haldi & Barat Royal Coverage",
+        bannerTitle: "Haldi & Wedding Royal Coverage",
         bannerSub: "3-Day Wedding • Delhi NCR",
-        title: "Haldi & Barat Royal Coverage",
+        title: "Haldi & Wedding Royal Coverage",
         desc: "Traditional photo & video coverage with crisp lighting and clean 12×36 album spreads."
       },
       {
@@ -920,7 +891,6 @@
     let selectedPkgIndex = 0;
     let addonCounts = {};
 
-    // Welcome Intro Logic (plays once per browser session)
     function hideIntro() {
       const overlay = document.getElementById("introOverlay");
       if (overlay) overlay.classList.add("hidden");
@@ -937,12 +907,10 @@
       renderPackages();
       renderAddons();
       renderPortfolio("All");
-      logChange("Quotation initialized");
       updateSummary();
       fetchLiveRates();
     });
 
-    // Fetch live rates from Google Sheets (Packages & Addons tabs)
     async function fetchLiveRates() {
       const dot = document.getElementById("syncDot");
       const text = document.getElementById("syncText");
@@ -966,7 +934,7 @@
           text.textContent = "Standard studio rates active";
         }
       } catch (err) {
-        text.textContent = "Offline / standard rates active";
+        text.textContent = "Standard studio rates active";
       }
     }
 
@@ -981,7 +949,7 @@
         return `
           <button type="button" class="pkg-pill ${idx === selectedPkgIndex ? 'active' : ''}" onclick="selectPackage(${idx})">
             <div class="pkg-name">${pkg.name}</div>
-            <div class="pkg-price">${formatINR(net)} ${pkg.discount > 0 ? `<small style="color:var(--muted);text-decoration:line-through;">${formatINR(pkg.originalPrice)}</small>` : ''}</div>
+            <div class="pkg-price">${formatINR(net)}</div>
           </button>
         `;
       }).join("");
@@ -990,7 +958,6 @@
     function selectPackage(idx) {
       selectedPkgIndex = idx;
       renderPackages();
-      logChange(`Selected package: ${packages[idx].name}`);
       updateSummary();
     }
 
@@ -1016,11 +983,8 @@
 
     function changeAddon(id, delta) {
       const current = addonCounts[id] || 0;
-      const next = Math.max(0, current + delta);
-      addonCounts[id] = next;
+      addonCounts[id] = Math.max(0, current + delta);
       renderAddons();
-      const item = addons.find(a => a.id === id);
-      if (item) logChange(`${item.name}: ${next}`);
       updateSummary();
     }
 
@@ -1073,48 +1037,30 @@
         selectedList.length > 0 ? selectedList.join(" • ") : "No extra add-ons selected yet.";
       document.getElementById("sumFinalTotal").textContent = formatINR(finalTotal);
 
-      const haldi = `${formatDateDisplay(document.getElementById("haldiDate").value)} • ${document.getElementById("haldiShift").value}`;
-      const barat = `${formatDateDisplay(document.getElementById("baratDate").value)} • ${document.getElementById("baratShift").value}`;
-      const reception = `${formatDateDisplay(document.getElementById("receptionDate").value)} • ${document.getElementById("receptionShift").value}`;
-
-      document.getElementById("sumHaldi").textContent = haldi;
-      document.getElementById("sumBarat").textContent = barat;
-      document.getElementById("sumReception").textContent = reception;
+      document.getElementById("sumHaldi").textContent =
+        `${formatDateDisplay(document.getElementById("haldiDate").value)} • ${document.getElementById("haldiShift").value}`;
+      document.getElementById("sumWedding").textContent =
+        `${formatDateDisplay(document.getElementById("weddingDate").value)} • ${document.getElementById("weddingShift").value}`;
+      document.getElementById("sumReception").textContent =
+        `${formatDateDisplay(document.getElementById("receptionDate").value)} • ${document.getElementById("receptionShift").value}`;
     }
 
-    function buildSummaryText() {
-      const name = document.getElementById("clientName").value.trim() || "Not provided";
-      const phone = document.getElementById("clientPhone").value.trim() || "Not provided";
-      const venue = document.getElementById("clientVenue").value.trim() || "Not provided";
-      const custom = document.getElementById("customAddon").value.trim();
-      const notes = document.getElementById("clientNotes").value.trim();
-      const { pkg, finalTotal, selectedList } = getCalculation();
-
-      const haldi = `${formatDateDisplay(document.getElementById("haldiDate").value)} (${document.getElementById("haldiShift").value})`;
-      const barat = `${formatDateDisplay(document.getElementById("baratDate").value)} (${document.getElementById("baratShift").value})`;
-      const reception = `${formatDateDisplay(document.getElementById("receptionDate").value)} (${document.getElementById("receptionShift").value})`;
-
-      let text = `*ZM STUDIO — QUOTATION SUMMARY*\n`;
-      text += `Client: ${name}\nPhone: ${phone}\nVenue: ${venue}\n\n`;
-      text += `*Package:* ${pkg.name}\n`;
-      text += `*Haldi:* ${haldi}\n*Barat:* ${barat}\n*Reception:* ${reception}\n\n`;
-      text += `*Add-ons:* ${selectedList.length ? selectedList.join(", ") : "None"}\n`;
-      if (custom) text += `*Custom Requirement:* ${custom}\n`;
-      if (notes) text += `*Notes:* ${notes}\n`;
-      text += `\n*Final Payable Total:* ${formatINR(finalTotal)}`;
-      return text;
-    }
-
-    // Submit directly to Google Sheets (Bookings tab)
     async function submitBooking() {
       const name = document.getElementById("clientName").value.trim();
       const phone = document.getElementById("clientPhone").value.trim();
+      const agreed = document.getElementById("agreeTerms").checked;
       const statusEl = document.getElementById("statusMsg");
       const btn = document.getElementById("submitBtn");
 
       if (!name || !phone) {
         statusEl.className = "status-msg err";
-        statusEl.textContent = "Please enter Client Name and Phone number before submitting.";
+        statusEl.textContent = "Please enter Client Name and Phone number.";
+        return;
+      }
+
+      if (!agreed) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "Please tick the agreement checkbox (non-refundable advance & drone weather/permission policy).";
         return;
       }
 
@@ -1129,15 +1075,19 @@
         venue,
         packageName: pkg.name,
         haldi: `${formatDateDisplay(document.getElementById("haldiDate").value)} (${document.getElementById("haldiShift").value})`,
-        barat: `${formatDateDisplay(document.getElementById("baratDate").value)} (${document.getElementById("baratShift").value})`,
+        barat: `${formatDateDisplay(document.getElementById("weddingDate").value)} (${document.getElementById("weddingShift").value})`,
         reception: `${formatDateDisplay(document.getElementById("receptionDate").value)} (${document.getElementById("receptionShift").value})`,
         addons: selectedList.length ? selectedList.join(", ") : "None",
         finalTotal,
-        notes: [custom ? `Custom: ${custom}` : "", notes].filter(Boolean).join(" | ")
+        notes: [
+          "Agreed: Advance non-refundable; Drone weather/permission dependent",
+          custom ? `Custom: ${custom}` : "",
+          notes
+        ].filter(Boolean).join(" | ")
       };
 
       btn.disabled = true;
-      btn.textContent = "Saving to ZM Studio Sheet...";
+      btn.textContent = "Submitting...";
       statusEl.className = "status-msg";
       statusEl.style.display = "none";
 
@@ -1150,28 +1100,14 @@
         });
 
         statusEl.className = "status-msg ok";
-        statusEl.textContent = "Saved! Your booking details have been recorded in ZM Studio.";
-        logChange(`Submitted booking for ${name} (${formatINR(finalTotal)})`);
+        statusEl.textContent = "Booking submitted successfully! ZM Studio has received your details.";
       } catch (err) {
         statusEl.className = "status-msg err";
-        statusEl.textContent = "Network error while saving. Please use the WhatsApp button to send directly.";
+        statusEl.textContent = "Could not submit right now. Please check your connection and try again.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Submit Booking & Save Quotation";
+        btn.textContent = "Submit Booking";
       }
-    }
-
-    function copySummary() {
-      navigator.clipboard.writeText(buildSummaryText()).then(() => {
-        const statusEl = document.getElementById("statusMsg");
-        statusEl.className = "status-msg ok";
-        statusEl.textContent = "Quotation summary copied to clipboard!";
-      });
-    }
-
-    function shareWhatsApp() {
-      const msg = encodeURIComponent(buildSummaryText());
-      window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
 
     function filterPortfolio(cat, btnEl) {
@@ -1202,20 +1138,6 @@
           </div>
         </div>
       `).join("");
-    }
-
-    function logChange(action) {
-      const list = document.getElementById("logList");
-      if (!list) return;
-      const now = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-      const div = document.createElement("div");
-      div.className = "log-item";
-      div.innerHTML = `<span>Today at ${now}</span>${action}`;
-      list.prepend(div);
-    }
-
-    function clearLogs() {
-      document.getElementById("logList").innerHTML = "";
     }
   </script>
 </body>
