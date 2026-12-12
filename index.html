@@ -3,343 +3,1220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZM Studio Bookings</title>
+  <title>ZM Studio | Wedding & Event Quotation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #13151b;
+      --card-inner: #0f1116;
+      --border: rgba(212, 175, 55, 0.25);
+      --border-strong: rgba(212, 175, 55, 0.55);
+      --gold: #e5b94c;
+      --gold-dark: #c9972c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #34d399;
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top, #1f1b13 0%, #0a0a0a 100%);
-      color: #f5e6c8;
-      display: flex;
-      justify-content: center;
-      padding: 30px 15px;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      padding: 16px;
+      padding-bottom: 60px;
     }
+
     .container {
-      width: 100%;
-      max-width: 550px;
-      background: #14120f;
-      border: 2px solid #d4af37;
-      border-radius: 16px;
-      padding: 30px 24px;
-      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.22);
-    }
-    /* Header & Logo */
-    .header {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-    .logo-svg {
-      width: 90px;
-      height: 90px;
-      filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.35));
-    }
-    h1 {
-      color: #ffd700;
-      font-size: 28px;
-      letter-spacing: 2px;
-      margin-top: 8px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .tagline {
-      color: #b8a682;
-      font-size: 13px;
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
-    .section-title {
-      color: #d4af37;
-      font-size: 16px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin: 24px 0 12px 0;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #3d3218;
-    }
-    /* Sample Work Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-    .sample-card {
-      background: #1f1c16;
-      border: 1px solid #6b5317;
-      border-radius: 8px;
-      overflow: hidden;
-      text-align: center;
-    }
-    .sample-card img, .sample-card video {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      display: block;
-    }
-    .sample-caption {
-      font-size: 12px;
-      padding: 6px;
-      color: #e0cfa8;
-    }
-    /* Package Cards Preview */
-    .packages-preview {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-    .pkg-card {
-      background: #1c1914;
-      border: 1px solid #5c4714;
-      border-left: 4px solid #ffd700;
-      padding: 12px 14px;
-      border-radius: 8px;
-    }
-    .pkg-header {
+      max-width: 560px;
+      margin: 0 auto;
       display: flex;
-      justify-content: space-between;
-      font-weight: bold;
-      color: #ffd700;
-      font-size: 15px;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Welcome Intro Overlay */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1b1811 0%, #090a0d 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-sub {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .intro-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fff3c4 0%, #e5b94c 50%, #b5831d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .intro-line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-top: 16px;
+      animation: expandLine 1.1s ease 0.2s forwards;
+    }
+
+    .skip-intro {
+      position: absolute;
+      bottom: 28px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes expandLine {
+      from { width: 0; }
+      to { width: 180px; }
+    }
+
+    /* Typography & Cards */
+    .serif-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .pkg-desc {
-      font-size: 12.5px;
-      color: #cbbba0;
-      line-height: 1.4;
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    /* Form Inputs */
-    input, select, textarea {
+
+    .sub-card {
+      background: var(--card-inner);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* Header */
+    .studio-header {
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
+    .studio-header h1 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .studio-header p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .dot.live { background: var(--green); }
+
+    /* Form Elements */
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
       width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      background: #211e18;
-      border: 1px solid #7d6219;
-      border-radius: 8px;
-      color: #ffffff;
+      background: #0b0c10;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 11px 12px;
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.3s;
+      transition: border-color 0.2s;
     }
+
     input:focus, select:focus, textarea:focus {
-      border-color: #ffd700;
+      border-color: var(--gold);
     }
-    input::placeholder, textarea::placeholder {
-      color: #9e8f75;
-    }
+
     input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.8) sepia(1) saturate(5) hue-rotate(10deg);
+      filter: invert(0.85);
       cursor: pointer;
     }
-    /* Add-ons Checkboxes */
-    .addons-box {
-      background: #1c1914;
-      border: 1px solid #5c4714;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .addon-item {
+
+    @media (max-width: 440px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Package Selector */
+    .pkg-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pkg-pill {
+      flex: 1 1 140px;
+      background: #0b0c10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pkg-pill.active {
+      border-color: var(--gold);
+      background: rgba(229, 185, 76, 0.1);
+    }
+
+    .pkg-pill .pkg-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .pkg-pill .pkg-price {
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Function Cards */
+    .fn-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fn-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .fn-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .fn-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Add-ons */
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card-inner);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 12px;
+    }
+
+    .addon-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .addon-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .counter {
       display: flex;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 13.5px;
-      color: #f0e2c6;
-      cursor: pointer;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .addon-item:last-child {
-      margin-bottom: 0;
-    }
-    .addon-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin: 0 10px 0 0;
-      accent-color: #ffd700;
-      cursor: pointer;
-    }
-    /* Submit Button */
-    button {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(90deg, #b8860b, #ffd700, #d4af37);
-      color: #111111;
-      font-weight: bold;
-      font-size: 16px;
-      border: none;
+
+    .counter button {
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #181b23;
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-top: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
     }
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+
+    .counter button.plus {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #111;
+      border: none;
     }
-    button:disabled {
+
+    .counter span {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Quotation Summary */
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    .quote-row.discount {
+      color: var(--green);
+    }
+
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 12px;
+    }
+
+    .quote-total .label {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    .quote-total .amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .bullets li::before {
+      content: "• ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0f1014;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
-    #statusMsg {
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-outline {
+      background: #14171f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       text-align: center;
-      margin-top: 14px;
+    }
+
+    .btn-outline.whatsapp {
+      background: rgba(229, 185, 76, 0.14);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.12);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    /* Portfolio Showcase */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .portfolio-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .port-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .port-banner {
+      padding: 18px 16px;
+      background: linear-gradient(180deg, #191c24 0%, #0d0f14 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .port-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tag-cat {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag-media {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111;
+    }
+
+    .port-banner-center {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .port-banner-center strong {
+      display: block;
+      color: var(--gold);
       font-size: 14px;
-      font-weight: 500;
-      color: #ffd700;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .port-banner-center span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .port-body {
+      padding: 14px 16px 16px;
+    }
+
+    .port-meta {
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .port-body h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .port-body p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Change Log */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      font-size: 12px;
+      background: var(--card-inner);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .log-item span {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    @media print {
+      #introOverlay, .btn-primary, .btn-row, .filter-pills, #portfolioSection, #logSection {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .card, .sub-card { border: 1px solid #ccc; background: #fff; box-shadow: none; }
+      .serif-title, .fn-title, .quote-total .amount, .quote-total .label { color: #000; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Welcome Intro Overlay -->
+  <div id="introOverlay">
+    <div class="intro-sub">Photography • Cinema • Events</div>
+    <div class="intro-title">Welcome to ZM Studio</div>
+    <div class="intro-line"></div>
+    <button class="skip-intro" onclick="hideIntro()">Skip</button>
+  </div>
+
   <div class="container">
-    <!-- 1. Premium Golden Crown & Camera Logo -->
-    <div class="header">
-      <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF2A6" />
-            <stop offset="50%" stop-color="#FFD700" />
-            <stop offset="100%" stop-color="#B8860B" />
-          </linearGradient>
-        </defs>
-        <!-- Outer Royal Ring -->
-        <circle cx="60" cy="60" r="55" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="4 3" />
-        <!-- Royal Crown -->
-        <path d="M36 40 L42 22 L60 33 L78 22 L84 40 Z" fill="url(#goldGrad)" />
-        <circle cx="42" cy="18" r="3" fill="#FFF2A6" />
-        <circle cx="60" cy="16" r="3.5" fill="#FFF2A6" />
-        <circle cx="78" cy="18" r="3" fill="#FFF2A6" />
-        <!-- Sleek Camera Body -->
-        <rect x="26" y="46" width="68" height="44" rx="10" fill="#1A1712" stroke="url(#goldGrad)" stroke-width="3.5" />
-        <path d="M44 46 L49 40 H71 L76 46" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round" />
-        <!-- Shutter Lens -->
-        <circle cx="60" cy="68" r="15" fill="#0F0D0A" stroke="url(#goldGrad)" stroke-width="3.5" />
-        <circle cx="60" cy="68" r="8" stroke="#D4AF37" stroke-width="1.5" />
-        <circle cx="63" cy="65" r="2.5" fill="#FFF2A6" />
-        <!-- Flash Indicator -->
-        <rect x="78" y="53" width="8" height="4" rx="2" fill="#FFD700" />
-      </svg>
-      <h1>ZM Studio</h1>
-      <p class="tagline">Luxury Wedding Photography & Cinema</p>
-    </div>
+    <!-- Header -->
+    <header class="studio-header">
+      <div class="eyebrow">Loni • Delhi NCR</div>
+      <h1 class="serif-title">ZM Studio</h1>
+      <p>Wedding & Event Coverage • Live Package & Quotation Builder</p>
+      <div class="sync-badge">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText">Loading latest studio rates...</span>
+      </div>
+    </header>
 
-    <!-- 2. Our Packages & Details -->
-    <div class="section-title">Our Wedding Packages</div>
-    <div class="packages-preview">
-      <div class="pkg-card">
-        <div class="pkg-header"><span>Silver Essential</span><span>₹40,000</span></div>
-        <div class="pkg-desc">1 Day Coverage • Traditional Photo & Video • 150 Edited Photos • Soft Copy Delivery</div>
+    <!-- Client Details -->
+    <section class="card">
+      <div class="eyebrow">Step 1</div>
+      <h2 class="serif-title" style="font-size: 17px; margin-bottom: 12px;">Client Details</h2>
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <label class="field-label" for="clientName">Client Name *</label>
+          <input type="text" id="clientName" placeholder="e.g. Rahul Sharma" oninput="updateSummary()" />
+        </div>
+        <div>
+          <label class="field-label" for="clientPhone">WhatsApp / Phone *</label>
+          <input type="tel" id="clientPhone" placeholder="e.g. 9876543210" oninput="updateSummary()" />
+        </div>
       </div>
-      <div class="pkg-card">
-        <div class="pkg-header"><span>Complete Wedding</span><span>₹85,000</span></div>
-        <div class="pkg-desc">2 Days Coverage • Candid + Traditional • Cinematic Teaser • 35-Page Premium Album</div>
+      <div>
+        <label class="field-label" for="clientVenue">Venue / City</label>
+        <input type="text" id="clientVenue" placeholder="e.g. Loni, Ghaziabad / Delhi NCR" oninput="updateSummary()" />
       </div>
-      <div class="pkg-card">
-        <div class="pkg-header"><span>Luxury Multi-Day</span><span>₹1,45,000</span></div>
-        <div class="pkg-desc">All Events + Pre-Wedding • Drone Shoot • Full Cinematic Film • 2 Luxury Albums</div>
-      </div>
-    </div>
+    </section>
 
-    <!-- 3. Sample Work (Photo & Video) -->
-    <div class="section-title">Sample Work</div>
-    <div class="gallery-grid">
-      <div class="sample-card">
-        <!-- अपनी फोटो का लिंक src में डालें -->
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Wedding Sample 1">
-        <div class="sample-caption">Royal Wedding Candid</div>
-      </div>
-      <div class="sample-card">
-        <!-- अपनी दूसरी फोटो या वीडियो का लिंक डालें -->
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Pre-Wedding Sample">
-        <div class="sample-caption">Pre-Wedding Cinema</div>
-      </div>
-    </div>
+    <!-- Package Selection -->
+    <section class="card">
+      <div class="eyebrow">Step 2</div>
+      <h2 class="serif-title" style="font-size: 17px;">Select Package</h2>
+      <div class="pkg-pills" id="packageList"></div>
+    </section>
 
-    <!-- 4. Booking Form -->
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfViGZXetJ4PBSmyCAYbWuAG2ttD66PurLiGOvav1xdo6T1dg/viewform?embedded=true" width="640" height="1530" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-
-      <!-- 5 Editable Add-ons -->
-      <div class="addons-box">
-        <div style="color: #d4af37; font-size: 13px; margin-bottom: 8px; font-weight: bold;">Select Add-ons (Optional):</div>
-        <label class="addon-item"><input type="checkbox" name="addon" value="Drone Shoot"> 1. Drone Aerial Shoot</label>
-        <label class="addon-item"><input type="checkbox" name="addon" value="Pre-Wedding Shoot"> 2. Pre-Wedding Shoot</label>
-        <label class="addon-item"><input type="checkbox" name="addon" value="LED Wall Setup"> 3. Live LED Wall Setup</label>
-        <label class="addon-item"><input type="checkbox" name="addon" value="Extra Photo Album"> 4. Extra Premium Photo Album</label>
-        <label class="addon-item"><input type="checkbox" name="addon" value="Same Day Edit Reel"> 5. Same-Day Edit Instagram Reel</label>
+    <!-- Functions & Dates -->
+    <section class="card" style="display: flex; flex-direction: column; gap: 12px;">
+      <div>
+        <div class="eyebrow">Step 3</div>
+        <h2 class="serif-title" style="font-size: 17px;">Functions & Shifts</h2>
       </div>
 
-      <input type="text" id="estimate" placeholder="Custom Package Details / Estimated Budget" />
+      <div class="sub-card fn-card">
+        <div class="fn-header">
+          <span class="fn-title">Haldi</span>
+          <span class="fn-sub">1 Trad. Video + 1 Trad. Photo</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="haldiDate">Function Date</label>
+            <input type="date" id="haldiDate" onchange="logChange('Updated Haldi date'); updateSummary()" />
+          </div>
+          <div>
+            <label class="field-label" for="haldiShift">Shift</label>
+            <select id="haldiShift" onchange="logChange('Changed Haldi shift'); updateSummary()">
+              <option value="Day Shift" selected>Day Shift (Suggested)</option>
+              <option value="Evening Shift">Evening Shift</option>
+              <option value="Night Shift">Night Shift</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-      <!-- 5. Feedback / Message Box -->
-      <textarea id="feedback" rows="3" placeholder="Any Feedback, Special Request, or Message for ZM Studio..."></textarea>
+      <div class="sub-card fn-card">
+        <div class="fn-header">
+          <span class="fn-title">Barat</span>
+          <span class="fn-sub">1 Trad. Video + 1 Trad. Photo</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="baratDate">Function Date</label>
+            <input type="date" id="baratDate" onchange="logChange('Updated Barat date'); updateSummary()" />
+          </div>
+          <div>
+            <label class="field-label" for="baratShift">Shift</label>
+            <select id="baratShift" onchange="logChange('Changed Barat shift'); updateSummary()">
+              <option value="Day Shift">Day Shift</option>
+              <option value="Evening Shift" selected>Evening Shift (Suggested)</option>
+              <option value="Night Shift">Night Shift</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-      <button type="submit" id="submitBtn">Submit Booking</button>
-    </form>
+      <div class="sub-card fn-card">
+        <div class="fn-header">
+          <span class="fn-title">Reception</span>
+          <span class="fn-sub">1 Trad. Video + 1 Trad. Photo</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="receptionDate">Function Date</label>
+            <input type="date" id="receptionDate" onchange="logChange('Updated Reception date'); updateSummary()" />
+          </div>
+          <div>
+            <label class="field-label" for="receptionShift">Shift</label>
+            <select id="receptionShift" onchange="logChange('Changed Reception shift'); updateSummary()">
+              <option value="Day Shift">Day Shift</option>
+              <option value="Evening Shift">Evening Shift</option>
+              <option value="Night Shift" selected>Night Shift (Suggested)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <p id="statusMsg"></p>
+    <!-- Add-Ons -->
+    <section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+      <div>
+        <div class="eyebrow">Step 4</div>
+        <h2 class="serif-title" style="font-size: 17px;">Optional Add-Ons</h2>
+      </div>
+      <div id="addonsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+      <div class="sub-card" style="margin-top: 4px;">
+        <label class="field-label" for="customAddon">Custom Add-On / Special Requirement</label>
+        <input type="text" id="customAddon" placeholder="e.g. Extra lighting, gimbal, crane, or album note" oninput="updateSummary()" />
+      </div>
+    </section>
+
+    <!-- Deliverables & Notes -->
+    <section class="card">
+      <h3 class="serif-title" style="font-size: 16px; margin-bottom: 10px;">Deliverables & Customer Notes</h3>
+      <div class="sub-card" style="margin-bottom: 12px;">
+        <p id="deliverablesText" style="font-size: 13px; color: #e5e7eb; line-height: 1.6;"></p>
+      </div>
+      <label class="field-label" for="clientNotes">Special Request / Notes (Optional)</label>
+      <textarea id="clientNotes" rows="2" placeholder="Timing note, drone function preference, or album request" oninput="updateSummary()"></textarea>
+    </section>
+
+    <!-- Quotation Overview & Submit -->
+    <section class="card">
+      <div class="eyebrow">Final Summary Sheet</div>
+      <h2 class="serif-title" style="font-size: 18px; margin-bottom: 12px;">Quotation Overview & Actions</h2>
+
+      <div class="sub-card" style="margin-bottom: 12px;">
+        <div class="quote-row">
+          <span style="color: var(--muted);">Selected Package</span>
+          <strong id="sumPkgName" style="color: var(--gold);">With Drone (3 Days)</strong>
+        </div>
+        <div class="quote-row">
+          <span style="color: var(--muted);">Original Package Price</span>
+          <span id="sumOrigPrice">₹33,000</span>
+        </div>
+        <div class="quote-row discount" id="discountRow">
+          <span>Special Discount</span>
+          <span id="sumDiscount">-₹3,000</span>
+        </div>
+        <div class="quote-row">
+          <span style="color: var(--muted);">Base Package Net</span>
+          <strong id="sumNetPrice">₹30,000</strong>
+        </div>
+        <div class="quote-row">
+          <span style="color: var(--muted);">Selected Add-ons</span>
+          <strong id="sumAddonsTotal">₹0</strong>
+        </div>
+        <div id="sumAddonsBreakdown" style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+          No extra add-ons selected yet.
+        </div>
+
+        <div class="quote-total">
+          <span class="label">Final Payable Total</span>
+          <span class="amount" id="sumFinalTotal">₹30,000</span>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-bottom: 12px;">
+        <div class="eyebrow" style="margin-bottom: 8px;">Selected Functions & Dates</div>
+        <div class="quote-row">
+          <strong style="color: var(--gold);">Haldi</strong>
+          <span id="sumHaldi" style="color: var(--muted);">Date TBD • Day Shift</span>
+        </div>
+        <div class="quote-row">
+          <strong style="color: var(--gold);">Barat</strong>
+          <span id="sumBarat" style="color: var(--muted);">Date TBD • Evening Shift</span>
+        </div>
+        <div class="quote-row">
+          <strong style="color: var(--gold);">Reception</strong>
+          <span id="sumReception" style="color: var(--muted);">Date TBD • Night Shift</span>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-bottom: 14px;">
+        <ul class="bullets">
+          <li>Advance booking confirms dates; balance payable on event & handover.</li>
+          <li>Extra album sheets or outstation travel/stay (if applicable) charged separately.</li>
+        </ul>
+      </div>
+
+      <button class="btn-primary" id="submitBtn" onclick="submitBooking()">
+        Submit Booking & Save Quotation
+      </button>
+
+      <div class="btn-row">
+        <button class="btn-outline" onclick="copySummary()">Copy Summary</button>
+        <button class="btn-outline whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+        <button class="btn-outline" onclick="window.print()">Save PDF</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <!-- Portfolio Showcase -->
+    <section class="card" id="portfolioSection">
+      <div class="eyebrow">ZM Studio Showcase</div>
+      <h2 class="serif-title" style="font-size: 18px;">Sample Photo & Video Portfolio</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+        Explore sample photos, highlights, reels, and event coverage.
+      </p>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterPortfolio('All', this)">All</button>
+        <button class="filter-pill" onclick="filterPortfolio('Wedding', this)">Wedding</button>
+        <button class="filter-pill" onclick="filterPortfolio('Pre-Wedding', this)">Pre-Wedding</button>
+        <button class="filter-pill" onclick="filterPortfolio('Reels/Highlights', this)">Reels/Highlights</button>
+        <button class="filter-pill" onclick="filterPortfolio('Birthday', this)">Birthday</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- Live Change History -->
+    <section class="card" id="logSection">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3 class="serif-title" style="font-size: 15px;">Live Change History</h3>
+          <p style="font-size: 12px; color: var(--muted);">Recent edits in this session</p>
+        </div>
+        <button class="btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="clearLogs()">Clear Log</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </section>
   </div>
 
   <script>
-    document.getElementById('bookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+    // Your Deployed Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxNpdRbUBlZ_w7RURcFma3rH_oiWA4MqhhTtMVscOo2Htm2xRpxs4a3nHcGIyhvA_CEw/exec";
 
-      const btn = document.getElementById('submitBtn');
-      const statusMsg = document.getElementById('statusMsg');
+    // Fallback defaults (automatically overwritten by your Google Sheet on load)
+    let packages = [
+      {
+        id: "with-drone-3d",
+        name: "With Drone (3 Days)",
+        originalPrice: 33000,
+        discount: 3000,
+        deliverables: "1 Trad. Video + 1 Trad. Photo per event • 30 Sheets (12×36) Album • 1 Pen Drive • 1-Day Drone"
+      }
+    ];
 
-      // यहाँ अपना Google Apps Script Web App URL पेस्ट करें:
-      const url = 'https://script.google.com/macros/s/AKfycbwVncidAomgjCCRJt0uEcA9XhwYgEyqbGtthwWE75sUeuwiZnnsf5KBCHnua_Xs3kPnMQ/exec';
+    let addons = [
+      { id: "cinematic", name: "Cinematic Videography / Highlight", price: 9000, unit: "per function/day" },
+      { id: "extra-drone", name: "Additional Drone Day", price: 5000, unit: "per extra day" },
+      { id: "extra-sheets", name: "Extra 12×36 Album Sheets (Pack of 10)", price: 3500, unit: "per 10 sheets" },
+      { id: "pre-wedding", name: "Pre-Wedding Shoot (Photo + Video)", price: 15000, unit: "per session" },
+      { id: "extra-pendrive", name: "Extra Pen Drive", price: 1200, unit: "per drive" }
+    ];
 
-      btn.disabled = true;
-      statusMsg.textContent = 'Submitting...';
+    const portfolioItems = [
+      {
+        category: "Wedding",
+        badge: "PHOTO",
+        bannerTitle: "Haldi & Barat Royal Coverage",
+        bannerSub: "3-Day Wedding • Delhi NCR",
+        title: "Haldi & Barat Royal Coverage",
+        desc: "Traditional photo & video coverage with crisp lighting and clean 12×36 album spreads."
+      },
+      {
+        category: "Reels/Highlights",
+        badge: "VIDEO",
+        bannerTitle: "Wedding Highlight & Teaser Reel",
+        bannerSub: "Wedding & Reception • Sample Film",
+        title: "Wedding Highlight & Teaser Reel",
+        desc: "Sample highlight & reel showcase demonstrating smooth gimbal motion and color grading."
+      },
+      {
+        category: "Pre-Wedding",
+        badge: "PHOTO",
+        bannerTitle: "Couple Portrait & Pre-Wedding",
+        bannerSub: "Pre-Wedding • Outdoor Shoot",
+        title: "Couple Portrait & Pre-Wedding Session",
+        desc: "Editorial couple portraits crafted for wedding album spreads and save-the-date reels."
+      },
+      {
+        category: "Birthday",
+        badge: "PHOTO",
+        bannerTitle: "Milestone Celebration & Family Moments",
+        bannerSub: "Family Event • Traditional & Candid",
+        title: "Milestone Celebration & Family Moments",
+        desc: "Warm family moments, ceremonies, and group portraits with dependable delivery."
+      }
+    ];
 
-      // चुने हुए Add-ons को इकट्ठा करना
-      const selectedAddons = Array.from(document.querySelectorAll('input[name="addon"]:checked'))
-                                  .map(cb => cb.value)
-                                  .join(', ');
+    let selectedPkgIndex = 0;
+    let addonCounts = {};
 
-      const budgetText = document.getElementById('estimate').value;
-      const feedbackText = document.getElementById('feedback').value;
+    // Welcome Intro Logic (plays once per browser session)
+    function hideIntro() {
+      const overlay = document.getElementById("introOverlay");
+      if (overlay) overlay.classList.add("hidden");
+      sessionStorage.setItem("zm_intro_seen", "1");
+    }
 
-      // Notes कॉलम में Budget, Add-ons और Feedback सब एक साथ साफ-सुथरा भेजना
-      let combinedNotes = '';
-      if (budgetText) combinedNotes += 'Budget/Custom: ' + budgetText + ' | ';
-      if (selectedAddons) combinedNotes += 'Add-ons: ' + selectedAddons + ' | ';
-      if (feedbackText) combinedNotes += 'Feedback: ' + feedbackText;
+    window.addEventListener("DOMContentLoaded", () => {
+      if (sessionStorage.getItem("zm_intro_seen") === "1") {
+        document.getElementById("introOverlay").style.display = "none";
+      } else {
+        setTimeout(hideIntro, 1900);
+      }
 
-      const data = {
-        name: document.getElementById('clientName').value,
-        phone: document.getElementById('phone').value,
-        eventDate: document.getElementById('weddingDate').value,
-        city: document.getElementById('city').value,
-        package: document.getElementById('package').value,
-        notes: combinedNotes || 'None'
+      renderPackages();
+      renderAddons();
+      renderPortfolio("All");
+      logChange("Quotation initialized");
+      updateSummary();
+      fetchLiveRates();
+    });
+
+    // Fetch live rates from Google Sheets (Packages & Addons tabs)
+    async function fetchLiveRates() {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "ok") {
+          if (Array.isArray(data.packages) && data.packages.length > 0) {
+            packages = data.packages;
+            selectedPkgIndex = 0;
+          }
+          if (Array.isArray(data.addons) && data.addons.length > 0) {
+            addons = data.addons;
+          }
+          renderPackages();
+          renderAddons();
+          updateSummary();
+          dot.classList.add("live");
+          text.textContent = "Live studio rates synced";
+        } else {
+          text.textContent = "Standard studio rates active";
+        }
+      } catch (err) {
+        text.textContent = "Offline / standard rates active";
+      }
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    function renderPackages() {
+      const container = document.getElementById("packageList");
+      container.innerHTML = packages.map((pkg, idx) => {
+        const net = Math.max(0, pkg.originalPrice - pkg.discount);
+        return `
+          <button type="button" class="pkg-pill ${idx === selectedPkgIndex ? 'active' : ''}" onclick="selectPackage(${idx})">
+            <div class="pkg-name">${pkg.name}</div>
+            <div class="pkg-price">${formatINR(net)} ${pkg.discount > 0 ? `<small style="color:var(--muted);text-decoration:line-through;">${formatINR(pkg.originalPrice)}</small>` : ''}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectPackage(idx) {
+      selectedPkgIndex = idx;
+      renderPackages();
+      logChange(`Selected package: ${packages[idx].name}`);
+      updateSummary();
+    }
+
+    function renderAddons() {
+      const container = document.getElementById("addonsList");
+      container.innerHTML = addons.map(item => {
+        const count = addonCounts[item.id] || 0;
+        return `
+          <div class="addon-row">
+            <div class="addon-info">
+              <h4>${item.name}</h4>
+              <span>${formatINR(item.price)} ${item.unit}</span>
+            </div>
+            <div class="counter">
+              <button type="button" onclick="changeAddon('${item.id}', -1)">−</button>
+              <span>${count}</span>
+              <button type="button" class="plus" onclick="changeAddon('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeAddon(id, delta) {
+      const current = addonCounts[id] || 0;
+      const next = Math.max(0, current + delta);
+      addonCounts[id] = next;
+      renderAddons();
+      const item = addons.find(a => a.id === id);
+      if (item) logChange(`${item.name}: ${next}`);
+      updateSummary();
+    }
+
+    function formatDateDisplay(val) {
+      if (!val) return "Date TBD";
+      const [y, m, d] = val.split("-");
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return `${d} ${months[Number(m) - 1]} ${y}`;
+    }
+
+    function getCalculation() {
+      const pkg = packages[selectedPkgIndex] || packages[0];
+      const orig = Number(pkg.originalPrice) || 0;
+      const disc = Number(pkg.discount) || 0;
+      const net = Math.max(0, orig - disc);
+
+      let addonsTotal = 0;
+      let selectedList = [];
+      addons.forEach(item => {
+        const qty = addonCounts[item.id] || 0;
+        if (qty > 0) {
+          const sub = qty * item.price;
+          addonsTotal += sub;
+          selectedList.push(`${item.name} ×${qty} (${formatINR(sub)})`);
+        }
+      });
+
+      const finalTotal = net + addonsTotal;
+      return { pkg, orig, disc, net, addonsTotal, selectedList, finalTotal };
+    }
+
+    function updateSummary() {
+      const { pkg, orig, disc, net, addonsTotal, selectedList, finalTotal } = getCalculation();
+
+      document.getElementById("deliverablesText").textContent = pkg.deliverables;
+      document.getElementById("sumPkgName").textContent = pkg.name;
+      document.getElementById("sumOrigPrice").textContent = formatINR(orig);
+
+      const discRow = document.getElementById("discountRow");
+      if (disc > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("sumDiscount").textContent = `-${formatINR(disc)}`;
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("sumNetPrice").textContent = formatINR(net);
+      document.getElementById("sumAddonsTotal").textContent = formatINR(addonsTotal);
+      document.getElementById("sumAddonsBreakdown").textContent =
+        selectedList.length > 0 ? selectedList.join(" • ") : "No extra add-ons selected yet.";
+      document.getElementById("sumFinalTotal").textContent = formatINR(finalTotal);
+
+      const haldi = `${formatDateDisplay(document.getElementById("haldiDate").value)} • ${document.getElementById("haldiShift").value}`;
+      const barat = `${formatDateDisplay(document.getElementById("baratDate").value)} • ${document.getElementById("baratShift").value}`;
+      const reception = `${formatDateDisplay(document.getElementById("receptionDate").value)} • ${document.getElementById("receptionShift").value}`;
+
+      document.getElementById("sumHaldi").textContent = haldi;
+      document.getElementById("sumBarat").textContent = barat;
+      document.getElementById("sumReception").textContent = reception;
+    }
+
+    function buildSummaryText() {
+      const name = document.getElementById("clientName").value.trim() || "Not provided";
+      const phone = document.getElementById("clientPhone").value.trim() || "Not provided";
+      const venue = document.getElementById("clientVenue").value.trim() || "Not provided";
+      const custom = document.getElementById("customAddon").value.trim();
+      const notes = document.getElementById("clientNotes").value.trim();
+      const { pkg, finalTotal, selectedList } = getCalculation();
+
+      const haldi = `${formatDateDisplay(document.getElementById("haldiDate").value)} (${document.getElementById("haldiShift").value})`;
+      const barat = `${formatDateDisplay(document.getElementById("baratDate").value)} (${document.getElementById("baratShift").value})`;
+      const reception = `${formatDateDisplay(document.getElementById("receptionDate").value)} (${document.getElementById("receptionShift").value})`;
+
+      let text = `*ZM STUDIO — QUOTATION SUMMARY*\n`;
+      text += `Client: ${name}\nPhone: ${phone}\nVenue: ${venue}\n\n`;
+      text += `*Package:* ${pkg.name}\n`;
+      text += `*Haldi:* ${haldi}\n*Barat:* ${barat}\n*Reception:* ${reception}\n\n`;
+      text += `*Add-ons:* ${selectedList.length ? selectedList.join(", ") : "None"}\n`;
+      if (custom) text += `*Custom Requirement:* ${custom}\n`;
+      if (notes) text += `*Notes:* ${notes}\n`;
+      text += `\n*Final Payable Total:* ${formatINR(finalTotal)}`;
+      return text;
+    }
+
+    // Submit directly to Google Sheets (Bookings tab)
+    async function submitBooking() {
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const statusEl = document.getElementById("statusMsg");
+      const btn = document.getElementById("submitBtn");
+
+      if (!name || !phone) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "Please enter Client Name and Phone number before submitting.";
+        return;
+      }
+
+      const venue = document.getElementById("clientVenue").value.trim();
+      const custom = document.getElementById("customAddon").value.trim();
+      const notes = document.getElementById("clientNotes").value.trim();
+      const { pkg, finalTotal, selectedList } = getCalculation();
+
+      const payload = {
+        name,
+        phone,
+        venue,
+        packageName: pkg.name,
+        haldi: `${formatDateDisplay(document.getElementById("haldiDate").value)} (${document.getElementById("haldiShift").value})`,
+        barat: `${formatDateDisplay(document.getElementById("baratDate").value)} (${document.getElementById("baratShift").value})`,
+        reception: `${formatDateDisplay(document.getElementById("receptionDate").value)} (${document.getElementById("receptionShift").value})`,
+        addons: selectedList.length ? selectedList.join(", ") : "None",
+        finalTotal,
+        notes: [custom ? `Custom: ${custom}` : "", notes].filter(Boolean).join(" | ")
       };
 
-      fetch(url, {
-        method: 'POST',
-        body: JSON.stringify(data)
-      })
-      .then(() => {
-        statusMsg.textContent = 'Booking & Feedback Submitted Successfully!';
-        alert('Lead added successfully!');
-        document.getElementById('bookingForm').reset();
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        statusMsg.textContent = 'Error submitting booking.';
-      })
-      .finally(() => {
-        btn.disabled = false;
-      });
-    });
-  </script>
+      btn.disabled = true;
+      btn.textContent = "Saving to ZM Studio Sheet...";
+      statusEl.className = "status-msg";
+      statusEl.style.display = "none";
 
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusEl.className = "status-msg ok";
+        statusEl.textContent = "Saved! Your booking details have been recorded in ZM Studio.";
+        logChange(`Submitted booking for ${name} (${formatINR(finalTotal)})`);
+      } catch (err) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "Network error while saving. Please use the WhatsApp button to send directly.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Booking & Save Quotation";
+      }
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(buildSummaryText()).then(() => {
+        const statusEl = document.getElementById("statusMsg");
+        statusEl.className = "status-msg ok";
+        statusEl.textContent = "Quotation summary copied to clipboard!";
+      });
+    }
+
+    function shareWhatsApp() {
+      const msg = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function filterPortfolio(cat, btnEl) {
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderPortfolio(cat);
+    }
+
+    function renderPortfolio(cat) {
+      const grid = document.getElementById("portfolioGrid");
+      const filtered = cat === "All" ? portfolioItems : portfolioItems.filter(p => p.category === cat);
+      grid.innerHTML = filtered.map(item => `
+        <div class="port-card">
+          <div class="port-banner">
+            <div class="port-top">
+              <span class="tag-cat">${item.category}</span>
+              <span class="tag-media">${item.badge}</span>
+            </div>
+            <div class="port-banner-center">
+              <strong>${item.bannerTitle}</strong>
+              <span>(${item.bannerSub})</span>
+            </div>
+          </div>
+          <div class="port-body">
+            <div class="port-meta">${item.bannerSub}</div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function logChange(action) {
+      const list = document.getElementById("logList");
+      if (!list) return;
+      const now = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      const div = document.createElement("div");
+      div.className = "log-item";
+      div.innerHTML = `<span>Today at ${now}</span>${action}`;
+      list.prepend(div);
+    }
+
+    function clearLogs() {
+      document.getElementById("logList").innerHTML = "";
+    }
+  </script>
 </body>
 </html>
